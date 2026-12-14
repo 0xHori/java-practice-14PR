@@ -1,0 +1,14 @@
+digraph C {
+graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.3, ranksep=0.4];
+node [shape=record, style="filled", fontname="Times New Roman", fontsize=12, color="#2F5597", fillcolor="#F7FBFF"];
+edge [fontname="Times New Roman", fontsize=10, color="#555555"];
+a [label="{App|+ main(args : String[]) : void\l}",fillcolor="#E7F5E7"];
+s [label="{SelfCheck|+ main(args : String[]) : void\l}",fillcolor="#F4F4F4"];
+c [label="{BonusCalculator|- KPI_THRESHOLD : double = 88.0\l- kpiThreshold : double\l|+ BonusCalculator()\l+ BonusCalculator(kpiThreshold : double)\l+ calculate(p : EmployeePerformance) : double\l- validate(p : EmployeePerformance) : void\l}"];
+p [label="{EmployeePerformance\n«record»|- salary : double\l- kpiPercent : double\l- rating : int\l- years : int\l}"];
+t [label="{BonusCalculatorTest|~ negativeSalaryMustBeRejected()\l~ boundaryAtEightyPercent()\l~ variantKpiBoundary(kpi, expectedBonus)\l~ ratingFiveAddsFivePercentagePoints()\l~ fiveYearsHasNoExtraRate()\l~ sixYearsAddsTwoPercentagePoints()\l~ repeatedCalculationHasNoSharedState()\l... остальные проверки входных данных\l}",fillcolor="#F4F4F4"];
+a -> c [label="вызывает",style=dashed,arrowhead=open];
+s -> c [label="проверяет",style=dashed,arrowhead=open];
+t -> c [label="JUnit 5",style=dashed,arrowhead=open];
+c -> p [label="читает",style=dashed,arrowhead=open];
+}
